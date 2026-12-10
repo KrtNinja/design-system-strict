@@ -5,11 +5,22 @@
     <p>Предложение для обсуждения. Данные и отступы условные.</p>
   </header>
   <form>
-    <fieldset class="families">
-      <legend>Гарнитура</legend>
-      <label><input type="radio" name="family" value="text" checked>SB Sans Text</label>
-      <label><input type="radio" name="family" value="mixed">SB Sans Text + Interface для заголовков</label>
-      <label><input type="radio" name="family" value="noto">Noto Sans</label>
+    <fieldset>
+      <legend>Данные таблицы и подписи сводки · кегль / строка</legend>
+      <label><input type="radio" name="pair" value="14-18">14/18</label>
+      <label><input type="radio" name="pair" value="14-18.2">14/18,2</label>
+      <label><input type="radio" name="pair" value="14-20" checked>14/20</label>
+      <label><input type="radio" name="pair" value="14-21">14/21</label>
+      <label><input type="radio" name="pair" value="15.5-20">15,5/20</label>
+      <label><input type="radio" name="pair" value="15.5-20.15">15,5/20,15</label>
+      <label><input type="radio" name="pair" value="16-20">16/20</label>
+      <label><input type="radio" name="pair" value="16-24">16/24</label>
+    </fieldset>
+    <fieldset>
+      <legend>Заголовки столбцов</legend>
+      <label><input type="radio" name="head" value="12-16">12/16</label>
+      <label><input type="radio" name="head" value="12-20">12/20</label>
+      <label><input type="radio" name="head" value="14-20" checked>14/20</label>
     </fieldset>
     <fieldset>
       <legend>Корневой кегль</legend>
@@ -26,17 +37,10 @@
       <label><input type="radio" name="width" value="880" checked>880 px</label>
       <label><input type="radio" name="width" value="480">480 px</label>
     </fieldset>
-    <fieldset>
-      <legend>Строка при кегле 14 px</legend>
-      <label><input type="radio" name="line" value="18">18</label>
-      <label><input type="radio" name="line" value="20" checked>20</label>
-      <label><input type="radio" name="line" value="21">21</label>
-    </fieldset>
-    <label><input type="checkbox" name="limit">Ширина заголовка таблицы 160 px</label>
     <label><input type="checkbox" name="bounds">Границы блоков</label>
     <button type="reset">Сбросить</button>
   </form>
-  <p>Для сравнения нужны установленные шрифты. При замене на системный шрифт варианты могут выглядеть одинаково.</p>
+  <p>Сравните 14/20 и 16/20, затем 16/20 и 16/24. Пары указаны для корня 16 px и текста 100 %. Без установленной SB Sans Text браузер покажет системный шрифт.</p>
   <div class="viewport" tabindex="0" role="region" aria-label="Пример EnterpriseProduct">
     <article>
       <small>EnterpriseProduct · 10 декабря 2026</small>

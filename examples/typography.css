@@ -37,10 +37,6 @@ html:has(.type-study [name="root"][value="20"]:checked) {
     border: 0;
     padding: 0;
     margin: 0;
-  }
-
-  & .families {
-    flex-basis: 100%;
     min-width: 0;
   }
 
@@ -83,17 +79,35 @@ html:has(.type-study [name="root"][value="20"]:checked) {
     width: 880px;
     font-family: "SB Sans Text", system-ui, sans-serif;
     margin: 16px auto;
-    font-size: calc(3.5 * var(--t));
-    line-height: calc(20 / 14);
+    --size: 14;
+    --line: 20;
+    font-size: calc(var(--size) / 4 * var(--t));
+    line-height: calc(var(--line) / var(--size));
     font-variant-numeric: tabular-nums;
   }
 
-  &:has([value="mixed"]:checked) :is(h2, th) {
-    font-family: "SB Sans Interface", "SB Sans Text", system-ui, sans-serif;
+  &:has([name="pair"][value="14-18"]:checked) article {
+    --line: 18;
   }
 
-  &:has([value="noto"]:checked) article {
-    font-family: "Noto Sans", system-ui, sans-serif;
+  &:has([name="pair"][value="14-21"]:checked) article {
+    --line: 21;
+  }
+
+  &:has([name="pair"][value^="15.5-"]:checked) article {
+    --size: 15.5;
+  }
+
+  &:has([value="14-18.2"]:checked, [value="15.5-20.15"]:checked) article {
+    line-height: 1.3;
+  }
+
+  &:has([name="pair"][value^="16-"]:checked) article {
+    --size: 16;
+  }
+
+  &:has([value="16-24"]:checked) article {
+    --line: 24;
   }
 
   &:has([name="text"][value="1.25"]:checked) article {
@@ -116,11 +130,6 @@ html:has(.type-study [name="root"][value="20"]:checked) {
     font-size: calc(4 * var(--t));
     line-height: 1.5;
     font-weight: 600;
-  }
-
-  &:has([name="limit"]:checked) #history {
-    width: 160px;
-    overflow-wrap: anywhere;
   }
 
   & dl {
@@ -157,18 +166,24 @@ html:has(.type-study [name="root"][value="20"]:checked) {
     text-align: left;
   }
 
-  &:has([value="18"]:checked) table {
-    line-height: calc(18 / 14);
-  }
-
-  &:has([value="21"]:checked) table {
-    line-height: 1.5;
-  }
-
   & th, & td {
     padding: var(--u) calc(2 * var(--u));
     vertical-align: top;
     box-shadow: inset 0 -1px #dce4e9;
+  }
+
+  & thead {
+    font-size: calc(3.5 * var(--t));
+    line-height: calc(20 / 14);
+  }
+
+  &:has([name="head"][value^="12-"]:checked) thead {
+    font-size: calc(3 * var(--t));
+    line-height: calc(20 / 12);
+  }
+
+  &:has([name="head"][value="12-16"]:checked) thead {
+    line-height: calc(16 / 12);
   }
 
   & th {
