@@ -118,6 +118,12 @@ html:has(.type-study [name="root"][value="20"]:checked) {
     width: 480px;
   }
 
+  & article p {
+    margin: 0 0 calc(3 * var(--u));
+    font-size: calc(4 * var(--t));
+    line-height: 1.5;
+  }
+
   & article small {
     display: block;
     font-size: calc(3 * var(--t));
@@ -203,7 +209,7 @@ html:has(.type-study [name="root"][value="20"]:checked) {
     text-align: right;
   }
 
-  &:has([name="bounds"]:checked) :is(article small, h2, dt, dd, td, th) {
+  &:has([name="bounds"]:checked) :is(article small, article p, h2, dt, dd, td, th) {
     outline: 1px dashed #16766c;
     outline-offset: -1px;
   }
