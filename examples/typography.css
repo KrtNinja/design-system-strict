@@ -1,0 +1,177 @@
+html:has(.type-study) {
+  font-size: 16px;
+}
+
+html:has(.type-study [name="root"][value="20"]:checked) {
+  font-size: 20px;
+}
+
+.type-study {
+  max-width: 880px;
+  margin: auto;
+  color: #17283b;
+  font: 14px/1.5 system-ui, sans-serif;
+
+  & header small {
+    color: #12675e;
+    letter-spacing: .1em;
+    font-weight: 700;
+  }
+
+  & h1, & p {
+    margin: 4px 0 12px;
+  }
+
+  & form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 14px;
+    background: #eff4f6;
+    padding: 16px;
+    margin-bottom: 12px;
+    accent-color: #12675e;
+  }
+
+  & fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  & legend {
+    font-weight: 600;
+    padding: 0;
+  }
+
+  & label, & button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 28px;
+    cursor: pointer;
+  }
+
+  & input {
+    margin: 0;
+  }
+
+  & label + label {
+    margin-left: 8px;
+  }
+
+  & button {
+    font: inherit;
+    border: 1px solid #728696;
+    background: white;
+    padding: 4px 12px;
+  }
+
+  & .viewport, & .records {
+    overflow: auto;
+  }
+
+  & article {
+    --u: 0.25rem;
+    --text-scale: 1;
+    --t: calc(var(--u) * var(--text-scale));
+    width: 880px;
+    font-family: "Noto Sans", system-ui, sans-serif;
+    margin: 16px auto;
+    font-size: calc(3.5 * var(--t));
+    line-height: calc(20 / 14);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &:has([name="text"][value="1.25"]:checked) article {
+    --text-scale: 1.25;
+  }
+
+  &:has([value="480"]:checked) article {
+    width: 480px;
+  }
+
+  & article small {
+    display: block;
+    font-size: calc(3 * var(--t));
+    line-height: calc(16 / 12);
+    color: #4a6074;
+  }
+
+  & h2 {
+    margin: var(--u) 0 calc(2 * var(--u));
+    font-size: calc(4 * var(--t));
+    line-height: 1.5;
+    font-weight: 700;
+  }
+
+  & dl {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: calc(4 * var(--u));
+    margin: 0 0 calc(5 * var(--u));
+  }
+
+  & dl div {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: calc(3 * var(--u));
+    background: #eff6f5;
+    overflow-wrap: anywhere;
+  }
+
+  & dd {
+    margin: var(--u) 0 0;
+    font-size: calc(6 * var(--t));
+    line-height: calc(32 / 24);
+    font-weight: 700;
+  }
+
+  & .records {
+    height: 240px;
+  }
+
+  & table {
+    width: 100%;
+    border-spacing: 0;
+    font: inherit;
+    text-align: left;
+  }
+
+  &:has([value="18"]:checked) table {
+    line-height: calc(18 / 14);
+  }
+
+  &:has([value="21"]:checked) table {
+    line-height: 1.5;
+  }
+
+  & th, & td {
+    padding: var(--u) calc(2 * var(--u));
+    vertical-align: top;
+    box-shadow: inset 0 -1px #dce4e9;
+  }
+
+  & th {
+    font-weight: 700;
+    text-align: inherit;
+    background: #eff4f6;
+  }
+
+  & tr > :nth-child(2) {
+    min-width: 8em;
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  & tr > :last-child {
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  &:has([name="bounds"]:checked) :is(article small, h2, dt, dd, td, th) {
+    outline: 1px dashed #16766c;
+    outline-offset: -1px;
+  }
+}
