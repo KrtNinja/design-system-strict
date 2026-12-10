@@ -1,88 +1,44 @@
-<section class="type-study" lang="ru">
-  <header>
-    <small>STRICT · ЭТАП 03</small>
-    <h1>Типографика</h1>
-    <p>Основной текст — 16/24, плотные данные — 14/20, второстепенные подписи — 12/16.</p>
-  </header>
+<div class="typography" lang="ru">
   <form>
     <fieldset>
-      <legend>Межбуквенный интервал</legend>
-      <label><input type="radio" name="tracking" value="material">А · Material 3</label>
-      <label><input type="radio" name="tracking" value="normal" checked>Б · Штатный (согласовано)</label>
-      <label><input type="radio" name="tracking" value="designer">В · Прототип</label>
-    </fieldset>
-    <fieldset>
-      <legend>Сравнение · данные таблицы и подписи показателей</legend>
-      <label><input type="radio" name="pair" value="14-18">14/18</label>
-      <label><input type="radio" name="pair" value="14-18.2">14/18,2</label>
-      <label><input type="radio" name="pair" value="14-20" checked>14/20</label>
-      <label><input type="radio" name="pair" value="14-21">14/21</label>
-      <label><input type="radio" name="pair" value="15.5-20">15,5/20</label>
-      <label><input type="radio" name="pair" value="15.5-20.15">15,5/20,15</label>
-      <label><input type="radio" name="pair" value="16-20">16/20</label>
-      <label><input type="radio" name="pair" value="16-24">16/24</label>
-    </fieldset>
-    <fieldset>
-      <legend>Заголовки столбцов · опыт</legend>
-      <label><input type="radio" name="head" value="12-16">12/16</label>
-      <label><input type="radio" name="head" value="12-20">12/20</label>
-      <label><input type="radio" name="head" value="14-20" checked>14/20</label>
-    </fieldset>
-    <fieldset>
-      <legend>Корневой кегль</legend>
-      <label><input type="radio" name="root" value="16" checked>16 px</label>
-      <label><input type="radio" name="root" value="20">20 px</label>
+      <legend>Ширина</legend>
+      <label><input type="radio" name="width" value="880" checked>До 880 px</label>
+      <label><input type="radio" name="width" value="480">До 480 px</label>
     </fieldset>
     <fieldset>
       <legend>Масштаб текста</legend>
       <label><input type="radio" name="text" value="1" checked>100 %</label>
       <label><input type="radio" name="text" value="1.25">125 %</label>
     </fieldset>
-    <fieldset>
-      <legend>Ширина области</legend>
-      <label><input type="radio" name="width" value="880" checked>880 px</label>
-      <label><input type="radio" name="width" value="480">480 px</label>
-    </fieldset>
-    <label><input type="checkbox" name="bounds">Границы блоков</label>
-    <button type="reset">Сбросить</button>
   </form>
-  <p>В варианте А интервал меняется пропорционально кеглю. При исходных размерах добавка для пояснения 16/24 составляет 0,5 px, для данных и названий показателей 14/20 — 0,25 px, для даты над сводкой 12/16 — 0,4 px, для заголовков разделов 16/24 — 0,15 px. В варианте Б сохраняются интервалы шрифта. В варианте В текст уплотнён на 0,3 px, кроме заголовков. Крупные числа и заголовки столбцов одинаковы во всех вариантах.</p>
-  <p>Пары указаны для корня 16 px и текста 100 %. Без установленной SB Sans Text браузер покажет системный шрифт.</p>
-  <div class="viewport" tabindex="0" role="region" aria-label="Пример EnterpriseProduct">
-    <article>
-      <small>EnterpriseProduct · 10 декабря 2026</small>
-      <h2>Сводка за день</h2>
-      <p>В сводке учтены заявки, по которым проверка завершена. Заявки в работе появятся здесь после проверки.</p>
-      <dl>
-        <div>
-          <dt>Заявки, обработанные автоматически без участия специалиста</dt>
-          <dd>1 248 735</dd>
-        </div>
-        <div>
-          <dt>Заявки, переданные специалистам для дополнительной проверки</dt>
-          <dd>32 590</dd>
-        </div>
-      </dl>
-      <h2 id="history">История обработки</h2>
-      <div class="records" tabindex="0" role="region" aria-labelledby="history">
-        <table aria-labelledby="history">
-          <thead><tr><th>Дата</th><th>Операция</th><th>Заявки</th></tr></thead>
-          <tbody>
-            <tr><td>10.12.2026</td><td>Автоматическая проверка заявок из региональных отделений</td><td>1 248 735</td></tr>
-            <tr><td>09.12.2026</td><td>Повторная проверка документов</td><td>32 590</td></tr>
-            <tr><td>08.12.2026</td><td>Сверка реквизитов получателя</td><td>8 174</td></tr>
-            <tr><td>07.12.2026</td><td>Запрос недостающих сведений</td><td>858</td></tr>
-            <tr><td>06.12.2026</td><td>Проверка электронной подписи</td><td>112 009</td></tr>
-            <tr><td>05.12.2026</td><td>Сверка адресов</td><td>7 318</td></tr>
-            <tr><td>04.12.2026</td><td>Передача заявок специалисту</td><td>989</td></tr>
-            <tr><td>03.12.2026</td><td>Проверка полномочий представителя</td><td>2 154</td></tr>
-            <tr><td>02.12.2026</td><td>Поиск повторных заявок</td><td>311</td></tr>
-            <tr><td>01.12.2026</td><td>Обновление данных</td><td>7 109</td></tr>
-          </tbody>
-        </table>
+  <article>
+    <h1>Обработка заявок региональных отделений</h1>
+    <small>EnterpriseProduct · Обновлено 10 декабря 2026 в 16:30</small>
+    <h2>Сводка за день</h2>
+    <p>В сводку входят заявки, по которым проверка завершилась сегодня.</p>
+    <dl>
+      <div>
+        <dt>Обработано автоматически</dt>
+        <dd>1 248 735</dd>
       </div>
-    </article>
-  </div>
-  <p>Оформление заголовков столбцов определим при проектировании таблицы. Данные и отступы условные.</p>
-  <p>Высота таблицы с заголовками — 240 px. Прокрутите её, чтобы увидеть остальные записи.</p>
-</section>
+      <div>
+        <dt>Передано специалистам</dt>
+        <dd>32 590</dd>
+      </div>
+    </dl>
+    <h2>История обработки</h2>
+    <h3 id="operations">Операции за 9 и 10 декабря</h3>
+    <div class="records" tabindex="0" role="region" aria-labelledby="operations">
+      <table aria-labelledby="operations">
+        <thead><tr><th>Дата</th><th>Операция</th><th>Заявки</th></tr></thead>
+        <tbody>
+          <tr><td>10.12.2026</td><td>Автоматическая проверка заявок из региональных отделений</td><td>1 248 735</td></tr>
+          <tr><td>10.12.2026</td><td>Передача заявок специалистам</td><td>32 590</td></tr>
+          <tr><td>09.12.2026</td><td>Сверка реквизитов получателя</td><td>8 174</td></tr>
+          <tr><td>09.12.2026</td><td>Запрос недостающих сведений</td><td>858</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+  <footer>Для отображения SB Sans Text установите шрифт на устройстве.</footer>
+</div>

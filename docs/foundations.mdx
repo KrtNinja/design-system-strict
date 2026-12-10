@@ -4,4 +4,4 @@ import foundations from './design-system-foundations.md?raw';
 
 <Meta title="Основы/Документация" />
 
-<Markdown options={markdownOptions}>{foundations.replace('../AGENTS.md', 'https://github.com/KrtNinja/design-system-strict/blob/main/AGENTS.md')}</Markdown>
+<Markdown options={markdownOptions}>{foundations.split('<!-- internal -->')[0]}</Markdown>
