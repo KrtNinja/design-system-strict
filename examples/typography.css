@@ -39,6 +39,11 @@ html:has(.type-study [name="root"][value="20"]:checked) {
     margin: 0;
   }
 
+  & .families {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+
   & legend {
     font-weight: 600;
     padding: 0;
@@ -76,11 +81,19 @@ html:has(.type-study [name="root"][value="20"]:checked) {
     --text-scale: 1;
     --t: calc(var(--u) * var(--text-scale));
     width: 880px;
-    font-family: "Noto Sans", system-ui, sans-serif;
+    font-family: "SB Sans Text", system-ui, sans-serif;
     margin: 16px auto;
     font-size: calc(3.5 * var(--t));
     line-height: calc(20 / 14);
     font-variant-numeric: tabular-nums;
+  }
+
+  &:has([value="mixed"]:checked) :is(h2, th) {
+    font-family: "SB Sans Interface", "SB Sans Text", system-ui, sans-serif;
+  }
+
+  &:has([value="noto"]:checked) article {
+    font-family: "Noto Sans", system-ui, sans-serif;
   }
 
   &:has([name="text"][value="1.25"]:checked) article {
@@ -102,7 +115,12 @@ html:has(.type-study [name="root"][value="20"]:checked) {
     margin: var(--u) 0 calc(2 * var(--u));
     font-size: calc(4 * var(--t));
     line-height: 1.5;
-    font-weight: 700;
+    font-weight: 600;
+  }
+
+  &:has([name="limit"]:checked) #history {
+    width: 160px;
+    overflow-wrap: anywhere;
   }
 
   & dl {
@@ -125,7 +143,7 @@ html:has(.type-study [name="root"][value="20"]:checked) {
     margin: var(--u) 0 0;
     font-size: calc(6 * var(--t));
     line-height: calc(32 / 24);
-    font-weight: 700;
+    font-weight: 600;
   }
 
   & .records {
@@ -154,7 +172,7 @@ html:has(.type-study [name="root"][value="20"]:checked) {
   }
 
   & th {
-    font-weight: 700;
+    font-weight: 600;
     text-align: inherit;
     background: #eff4f6;
   }

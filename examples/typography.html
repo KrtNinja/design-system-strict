@@ -2,9 +2,15 @@
   <header>
     <small>STRICT · ЭТАП 03</small>
     <h1>Типографика</h1>
-    <p>Предложение для обсуждения. Шрифт — Noto Sans или системный. Данные и отступы условные.</p>
+    <p>Предложение для обсуждения. Данные и отступы условные.</p>
   </header>
   <form>
+    <fieldset class="families">
+      <legend>Гарнитура</legend>
+      <label><input type="radio" name="family" value="text" checked>SB Sans Text</label>
+      <label><input type="radio" name="family" value="mixed">SB Sans Text + Interface для заголовков</label>
+      <label><input type="radio" name="family" value="noto">Noto Sans</label>
+    </fieldset>
     <fieldset>
       <legend>Корневой кегль</legend>
       <label><input type="radio" name="root" value="16" checked>16 px</label>
@@ -26,10 +32,11 @@
       <label><input type="radio" name="line" value="20" checked>20</label>
       <label><input type="radio" name="line" value="21">21</label>
     </fieldset>
+    <label><input type="checkbox" name="limit">Ширина заголовка таблицы 160 px</label>
     <label><input type="checkbox" name="bounds">Границы блоков</label>
     <button type="reset">Сбросить</button>
   </form>
-  <p>Сравните по очереди корневой кегль 20 px и текст 125 %. Между опытами нажмите «Сбросить».</p>
+  <p>Для сравнения нужны установленные шрифты. При замене на системный шрифт варианты могут выглядеть одинаково.</p>
   <div class="viewport" tabindex="0" role="region" aria-label="Пример EnterpriseProduct">
     <article>
       <small>EnterpriseProduct · 10 декабря 2026</small>
@@ -64,5 +71,6 @@
       </div>
     </article>
   </div>
+  <p>Кегль и строка после сброса — 14/20 для текста, 16/24 для заголовков разделов, 24/32 для показателей.</p>
   <p>Высота таблицы с заголовками — 240 px. Прокрутите её, чтобы увидеть остальные записи.</p>
 </section>
