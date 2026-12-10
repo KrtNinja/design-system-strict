@@ -1,7 +1,16 @@
+import common from './type-study.css?raw';
 import css from './typography.css?raw';
 import html from './typography.html?raw';
+import headingCss from './headings.css?raw';
+import headingHtml from './headings.html?raw';
 
-const example = `<style>\n${css}</style>\n${html}`;
+function example(styles, markup) {
+  const code = `<style>\n${common}\n${styles}</style>\n${markup}`;
+  return {
+    render: () => code,
+    parameters: { docs: { source: { code, language: 'html' } } },
+  };
+}
 
 export default {
   title: 'Основы/Типографика',
@@ -9,11 +18,15 @@ export default {
     controls: { disable: true },
     actions: { disable: true },
     interactions: { disable: true },
-    docs: { source: { code: example, language: 'html' } },
   },
 };
 
 export const Comparison = {
   name: 'Таблица и сводка',
-  render: () => example,
+  ...example(css, html),
+};
+
+export const Headings = {
+  name: 'Заголовки',
+  ...example(headingCss, headingHtml),
 };
