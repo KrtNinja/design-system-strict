@@ -28,6 +28,10 @@
     margin-bottom: var(--u);
   }
 
+  &:has([name="page"][value="22"]:checked) h1 {
+    --heading-size: 5.5;
+  }
+
   &:has([name="page"][value="24"]:checked) h1 {
     --heading-size: 6;
     --heading-line: 8;

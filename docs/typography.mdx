@@ -1,6 +1,7 @@
 import { Markdown, Meta } from '@storybook/addon-docs/blocks';
+import { markdownOptions } from './markdown.js';
 import report from './typography.md?raw';
 
 <Meta title="Основы/Типографика/Обоснование" />
 
-<Markdown>{report}</Markdown>
+<Markdown options={markdownOptions}>{report}</Markdown>
