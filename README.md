@@ -45,3 +45,9 @@ npm run storybook
 Откройте [Storybook](http://localhost:6006). В разделе «Основы» доступны документация и пример «Единица измерения». Переключите корневой кегль с 16 на 20 px. При общем масштабе 1 ширина полосы U увеличится с 4 до 5 px, а 6U — с 24 до 30 px. Вкладка `Code` показывает HTML и CSS примера.
 
 Команда `npm run build-storybook` создаёт статическую версию в `storybook-static/`. Для просмотра откройте эту папку через локальный HTTP-сервер.
+
+## Публикация Storybook
+
+[Storybook на GitHub Pages](https://krtninja.github.io/design-system-strict/) обновляется после каждого изменения в `main`. GitHub Actions собирает и публикует только содержимое `storybook-static/`.
+
+Для первой публикации в [настройках Pages](https://github.com/KrtNinja/design-system-strict/settings/pages) выберите `GitHub Actions` в поле `Source`. Повторный запуск доступен на [странице публикации](https://github.com/KrtNinja/design-system-strict/actions/workflows/pages.yml) через `Run workflow` для ветки `main`.
