@@ -78,6 +78,7 @@ html:has(.type-study [name="root"][value="20"]:checked) {
     --t: calc(var(--u) * var(--text-scale));
     width: 880px;
     font-family: "SB Sans Text", system-ui, sans-serif;
+    letter-spacing: normal;
     margin: 16px auto;
     --size: 14;
     --line: 20;
