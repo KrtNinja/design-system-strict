@@ -1,4 +1,26 @@
 .type-study {
+  &:has([name="tracking"][value="material"]:checked) article {
+    & p {
+      letter-spacing: calc(0.5em / 16);
+    }
+
+    & dt, & td {
+      letter-spacing: calc(0.25em / 14);
+    }
+
+    & small {
+      letter-spacing: calc(0.4em / 12);
+    }
+
+    & h2 {
+      letter-spacing: calc(0.15em / 16);
+    }
+  }
+
+  &:has([name="tracking"][value="designer"]:checked) article :is(p, dt, td, small) {
+    letter-spacing: -0.3px;
+  }
+
   &:has([name="pair"][value="14-18"]:checked) article {
     --line: 18;
   }

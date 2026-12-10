@@ -6,6 +6,12 @@
   </header>
   <form>
     <fieldset>
+      <legend>Межбуквенный интервал · на согласование</legend>
+      <label><input type="radio" name="tracking" value="material">А · Material 3</label>
+      <label><input type="radio" name="tracking" value="normal" checked>Б · Штатный</label>
+      <label><input type="radio" name="tracking" value="designer">В · Прототип</label>
+    </fieldset>
+    <fieldset>
       <legend>Сравнение · данные таблицы и подписи показателей</legend>
       <label><input type="radio" name="pair" value="14-18">14/18</label>
       <label><input type="radio" name="pair" value="14-18.2">14/18,2</label>
@@ -40,7 +46,8 @@
     <label><input type="checkbox" name="bounds">Границы блоков</label>
     <button type="reset">Сбросить</button>
   </form>
-  <p>Сравните пояснение, записи и дату сводки при увеличении текста. Пары указаны для корня 16 px и текста 100 %. Без установленной SB Sans Text браузер покажет системный шрифт.</p>
+  <p>При исходном масштабе в варианте А пояснение получает +0,5 px, данные и названия показателей +0,25 px, дата над сводкой +0,4 px, заголовки разделов +0,15 px. В варианте Б сохраняются интервалы шрифта. В варианте В текст уплотнён на 0,3 px, кроме заголовков. Крупные числа и заголовки столбцов одинаковы во всех вариантах.</p>
+  <p>Пары указаны для корня 16 px и текста 100 %. Без установленной SB Sans Text браузер покажет системный шрифт.</p>
   <div class="viewport" tabindex="0" role="region" aria-label="Пример EnterpriseProduct">
     <article>
       <small>EnterpriseProduct · 10 декабря 2026</small>
