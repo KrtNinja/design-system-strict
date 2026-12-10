@@ -1,0 +1,45 @@
+.metrics {
+  & dl {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  & dl div {
+    flex: 1 1 0;
+    min-width: min-content;
+  }
+
+  & dd {
+    white-space: nowrap;
+  }
+
+  &:has([name="number"][value="20"]:checked) dd {
+    font-size: calc(5 * var(--t));
+    line-height: calc(28 / 20);
+  }
+
+  &:has([name="number"][value="28"]:checked) dd {
+    font-size: calc(7 * var(--t));
+    line-height: calc(36 / 28);
+  }
+
+  &:has([name="number"][value="32"]:checked) dd {
+    font-size: calc(8 * var(--t));
+    line-height: calc(40 / 32);
+  }
+
+  &:has([name="label"][value="12"]:checked) dt {
+    font-size: calc(3 * var(--t));
+    line-height: calc(16 / 12);
+  }
+
+  &:has([name="label"][value="16"]:checked) dt {
+    font-size: calc(4 * var(--t));
+    line-height: 1.5;
+  }
+
+  &:has([name="bounds"]:checked) :is(dt, dd) {
+    outline: 1px dashed #16766c;
+    outline-offset: -1px;
+  }
+}

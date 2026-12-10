@@ -23,36 +23,6 @@
     --line: 24;
   }
 
-  & h2 {
-    margin: var(--u) 0 calc(2 * var(--u));
-    font-size: calc(4 * var(--t));
-    line-height: 1.5;
-    font-weight: 600;
-  }
-
-  & dl {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: calc(4 * var(--u));
-    margin: 0 0 calc(5 * var(--u));
-  }
-
-  & dl div {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: calc(3 * var(--u));
-    background: #eff6f5;
-    overflow-wrap: anywhere;
-  }
-
-  & dd {
-    margin: var(--u) 0 0;
-    font-size: calc(6 * var(--t));
-    line-height: calc(32 / 24);
-    font-weight: 600;
-  }
-
   & .records {
     height: 240px;
   }

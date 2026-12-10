@@ -1,4 +1,7 @@
 import common from './type-study.css?raw';
+import summary from './summary.css?raw';
+import metricCss from './metrics.css?raw';
+import metricHtml from './metrics.html?raw';
 import css from './typography.css?raw';
 import html from './typography.html?raw';
 import headingCss from './headings.css?raw';
@@ -23,10 +26,15 @@ export default {
 
 export const Comparison = {
   name: 'Таблица и сводка',
-  ...example(css, html),
+  ...example(summary + css, html),
 };
 
 export const Headings = {
   name: 'Заголовки',
   ...example(headingCss, headingHtml),
+};
+
+export const Metrics = {
+  name: 'Показатели и подписи',
+  ...example(summary + metricCss, metricHtml),
 };
