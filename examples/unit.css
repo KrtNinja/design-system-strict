@@ -1,0 +1,46 @@
+html:has(.unit-example) {
+  font-size: 16px;
+}
+
+html:has(.unit-example input[value="20"]:checked) {
+  font-size: 20px;
+}
+
+.unit-example {
+  --unit: 0.25rem;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+.unit-example h1 {
+  font-size: 20px;
+}
+
+.unit-example fieldset {
+  width: fit-content;
+}
+
+.unit-example label {
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.unit-example p:has(.unit, .six-units) {
+  display: grid;
+  grid-template-columns: 110px 48px auto;
+  align-items: center;
+}
+
+.unit-example :is(.unit, .six-units) {
+  width: var(--unit);
+  height: 24px;
+  background: currentColor;
+}
+
+.unit-example .six-units {
+  width: calc(6 * var(--unit));
+}
+
+.unit-example:has(input[value="16"]:checked) .large,
+.unit-example:has(input[value="20"]:checked) .small {
+  display: none;
+}
