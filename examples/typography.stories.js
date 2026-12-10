@@ -1,3 +1,5 @@
+import weightCss from './weights.css?raw';
+import weightHtml from './weights.html?raw';
 import common from './type-study.css?raw';
 import summary from './summary.css?raw';
 import metricCss from './metrics.css?raw';
@@ -37,4 +39,9 @@ export const Headings = {
 export const Metrics = {
   name: 'Показатели и подписи',
   ...example(summary + metricCss, metricHtml),
+};
+
+export const Weights = {
+  name: 'Насыщенность',
+  ...example(summary + weightCss, weightHtml),
 };
