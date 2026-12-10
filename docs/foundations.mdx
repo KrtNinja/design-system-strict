@@ -1,6 +1,7 @@
 import { Markdown, Meta } from '@storybook/addon-docs/blocks';
+import { markdownOptions } from './markdown.js';
 import foundations from './design-system-foundations.md?raw';
 
 <Meta title="Основы/Документация" />
 
-<Markdown>{foundations.replace('../AGENTS.md', 'https://github.com/KrtNinja/design-system-strict/blob/main/AGENTS.md')}</Markdown>
+<Markdown options={markdownOptions}>{foundations.replace('../AGENTS.md', 'https://github.com/KrtNinja/design-system-strict/blob/main/AGENTS.md')}</Markdown>
