@@ -18,6 +18,29 @@
   & p { max-inline-size: 72ch; }
   & :is(h1, h2, p) + p { margin-block-start: .5rem; }
   & section { margin-block-start: 1.5rem; }
+  & .scheme-comparison {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 1rem;
+    margin-block-start: 1rem;
+  }
+  & figure { margin: 0; }
+  & figcaption { margin-block-end: .375rem; font-size: .875rem; font-weight: 600; }
+  & .scheme-screen { padding: 1rem; border-radius: .5rem; color: var(--text); background: var(--page); }
+  & .scheme-screen[data-scheme="dark"] { color-scheme: dark; }
+  & .scheme-date { margin: 0; font-size: .875rem; color: var(--secondary); }
+  & .scheme-panel { margin-block-start: .75rem; padding: 1rem; border-radius: .5rem; background: var(--surface); }
+  & .scheme-caption { font-size: .875rem; color: var(--caption); }
+  & .scheme-status { display: inline-block; margin-block: .5rem .75rem; padding: .125rem .5rem; border-radius: .25rem; font-size: .75rem; background: var(--warning); color: var(--on-status); }
+  & .scheme-panel summary { width: fit-content; padding: .5rem .75rem; border-radius: .5rem; font-size: .875rem; font-weight: 600; background: var(--action); color: var(--on-action); cursor: pointer; }
+  & .scheme-panel summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  & .scheme-panel details p { margin-block-start: .5rem; font-size: .875rem; }
+  & .scheme-values { margin-block-start: 1rem; }
+  & .scheme-values summary { width: fit-content; color: var(--link); text-decoration: underline; cursor: pointer; }
+  & .scheme-values table { margin-block-start: .5rem; border-collapse: collapse; width: 100%; font-size: .875rem; }
+  & .scheme-values :is(th, td) { padding: .375rem .25rem; border-block-end: 1px solid var(--divider); text-align: start; }
+  & .scheme-values tbody th { font-weight: 400; }
+  & .scheme-values i { display: inline-block; width: .75rem; height: .75rem; margin-inline-end: .375rem; border: 1px solid var(--outline); vertical-align: middle; }
   & .scheme-picker { margin: 1.5rem 0 0; padding: 0; border: 0; }
   & .scheme-picker label { display: inline-flex; align-items: center; gap: .375rem; min-block-size: 2rem; margin-inline-end: 1rem; cursor: pointer; }
   & input { margin: 0; }

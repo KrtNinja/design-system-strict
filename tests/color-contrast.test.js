@@ -15,6 +15,11 @@ test('Оба цвета для расчёта контраста должны и
 });
 
 for (const [name, theme] of Object.entries(palette.themes)) {
+  test(`В таблице схем есть значение каждой роли для темы ${name}`, () => {
+    const roles = Object.keys({ ...palette.common, ...theme }).sort();
+    assert.deepEqual(Object.keys(palette.roleNames).sort(), roles);
+  });
+
   test(`Контраст цветовых пар в теме ${name}`, () => {
     const colors = { ...palette.common, ...theme };
     function check(foreground, background) {

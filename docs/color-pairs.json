@@ -15,6 +15,24 @@
     "action": "#10BF6A", "on-action": "#131618", "on-status": "#131618",
     "success": "#10BF6A", "warning": "#FF9A32", "error": "#FF5743", "info": "#0091FF"
   },
+  "roleNames": {
+    "page": "Фон страницы",
+    "surface": "Фон панели",
+    "text": "Основной текст",
+    "secondary": "Пояснение на странице",
+    "caption": "Подпись на панели",
+    "link": "Ссылка",
+    "outline": "Граница поля",
+    "focus": "Контур фокуса",
+    "divider": "Разделитель строк",
+    "action": "Основное действие",
+    "on-action": "Текст и иконка на основном действии",
+    "success": "Успех",
+    "warning": "Предупреждение",
+    "error": "Ошибка",
+    "info": "Информация",
+    "on-status": "Текст на заливке состояния"
+  },
   "groups": {
     "accents": [
       { "label": "Основное действие", "sample": "Сохранить", "foreground": "on-action", "background": "action" },
