@@ -1,0 +1,64 @@
+<div class="density-example" lang="ru">
+  <form aria-label="Настройки примера">
+    <label>Плотность экрана
+      <select name="screen">
+        <option value="regular">Обычная</option>
+        <option value="compact">Компактная</option>
+      </select>
+    </label>
+    <label>Плотность журнала
+      <select name="journal">
+        <option value="inherit">Как на экране</option>
+        <option value="compact">Компактная</option>
+        <option value="regular">Обычная</option>
+      </select>
+    </label>
+    <label>Между разделами
+      <select name="gap">
+        <option value="6">6 шагов</option>
+        <option value="8">8 шагов</option>
+      </select>
+    </label>
+    <label>Ширина примера
+      <select name="width">
+        <option value="wide">До 880 px</option>
+        <option value="narrow">До 480 px</option>
+      </select>
+    </label>
+  </form>
+  <p class="scale-note">При корневом кегле 16 px один шаг отступов равен 4 px в обычной плотности и 3 px в компактной.</p>
+
+  <article>
+    <header>
+      <p>EnterpriseProduct</p>
+      <h1>Мониторинг объектов</h1>
+    </header>
+
+    <section>
+      <h2>Сводка за день</h2>
+      <dl>
+        <div><dt>Объекты на связи</dt><dd>1 248</dd></div>
+        <div><dt>Ожидают проверки</dt><dd>32</dd></div>
+      </dl>
+    </section>
+
+    <section class="journal">
+      <h2 id="density-journal-title">Журнал событий</h2>
+      <div class="events" role="region" aria-labelledby="density-journal-title" tabindex="0">
+        <table aria-labelledby="density-journal-title">
+          <thead><tr><th scope="col">Время</th><th scope="col">Событие</th><th scope="col">Объект</th></tr></thead>
+          <tbody>
+            <tr><td>12:48</td><td>Связь восстановлена</td><td>Склад № 4</td></tr>
+            <tr><td>12:42</td><td>Превышено время ожидания ответа от основного контроллера</td><td>Северный терминал</td></tr>
+            <tr><td>12:36</td><td>Проверка завершена</td><td>Корпус № 2</td></tr>
+            <tr><td>12:31</td><td>Открыта дверь служебного входа</td><td>Западный терминал</td></tr>
+            <tr><td>12:25</td><td>Принят отчёт</td><td>Склад № 1</td></tr>
+            <tr><td>12:18</td><td>Начата плановая проверка</td><td>Корпус № 5</td></tr>
+            <tr><td>12:06</td><td>Обновлены настройки</td><td>Склад № 3</td></tr>
+            <tr><td>11:57</td><td>Подключён резервный канал</td><td>Северный терминал</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </article>
+</div>

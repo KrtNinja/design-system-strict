@@ -1,0 +1,150 @@
+.density-example {
+  max-width: 880px;
+  margin: auto;
+  color: #17283b;
+  font: 400 0.875rem/1.5 system-ui, sans-serif;
+
+  & form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding: 14px 16px;
+    background: #eff4f6;
+  }
+
+  & label {
+    display: grid;
+    gap: 4px;
+    font-weight: 600;
+  }
+
+  & select {
+    min-height: 32px;
+    padding-inline: 8px;
+    font: inherit;
+    font-weight: 400;
+  }
+
+  & .scale-note {
+    margin: 8px 0 20px;
+    color: #4a6074;
+  }
+
+  & article {
+    --unit: calc(0.25rem * var(--scale, 1));
+    --text-unit: calc(var(--unit) * var(--text-scale, 1));
+    --spacing-scale: 1;
+    --section-steps: 6;
+    display: grid;
+    gap: calc(var(--section-steps) * var(--space));
+    padding: calc(4 * var(--space));
+    margin-inline: auto;
+    box-sizing: border-box;
+    border: 1px solid #c5d3d9;
+    font-family: "SB Sans Text", system-ui, sans-serif;
+    overflow-wrap: anywhere;
+  }
+
+  & article, & .journal {
+    --space: calc(var(--unit) * var(--spacing-scale));
+  }
+
+  &:has([name="screen"] option[value="compact"]:checked) article,
+  &:has([name="journal"] option[value="compact"]:checked) .journal {
+    --spacing-scale: 0.75;
+  }
+
+  &:has([name="journal"] option[value="regular"]:checked) .journal {
+    --spacing-scale: 1;
+  }
+
+  &:has([name="gap"] option[value="8"]:checked) article {
+    --section-steps: 8;
+  }
+
+  &:has([name="width"] option[value="narrow"]:checked) article {
+    max-width: 480px;
+  }
+
+  & article :is(h1, h2, p, dl, dd) {
+    margin: 0;
+  }
+
+  & article :is(header, section) {
+    display: grid;
+    min-width: 0;
+    gap: calc(2 * var(--space));
+  }
+
+  & header p {
+    color: #48606e;
+    font-size: calc(3 * var(--text-unit));
+    line-height: calc(16 / 12);
+  }
+
+  & h1, & h2, & dd, & th {
+    font-weight: 600;
+  }
+
+  & h1 {
+    font-size: calc(5 * var(--text-unit));
+    line-height: calc(28 / 20);
+  }
+
+  & h2 {
+    font-size: calc(4 * var(--text-unit));
+    line-height: 1.5;
+  }
+
+  & dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: calc(3 * var(--space));
+  }
+
+  & dl > div {
+    display: grid;
+    align-content: start;
+    gap: var(--space);
+    padding: calc(4 * var(--space));
+    background: #eff6f5;
+  }
+
+  & dt, & table {
+    font-size: calc(3.5 * var(--text-unit));
+    line-height: calc(20 / 14);
+  }
+
+  & dd {
+    font-size: calc(6 * var(--text-unit));
+    line-height: calc(32 / 24);
+  }
+
+  & .events {
+    max-height: 256px;
+    overflow: auto;
+  }
+
+  & table {
+    width: 100%;
+    border-spacing: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  & th, & td {
+    padding: calc(2 * var(--space)) calc(3 * var(--space));
+    border-bottom: 1px solid #d5dfe3;
+    text-align: start;
+    vertical-align: top;
+  }
+
+  & th {
+    position: sticky;
+    top: 0;
+    background: #eff4f6;
+  }
+
+  & td:first-child {
+    white-space: nowrap;
+  }
+}
