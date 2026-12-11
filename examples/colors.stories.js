@@ -3,35 +3,36 @@ import { contrast } from './color-contrast.js';
 import css from './colors.css?raw';
 import html from './colors.html?raw';
 
-function properties(theme) {
-  return Object.entries(theme).map(([role, hex]) => `  --${role}: ${hex};`).join('\n');
+function properties(colors) {
+  return Object.entries(colors).map(([role, hex]) => `  --${role}: ${hex};`).join('\n');
 }
 
-function sample({ foreground, sample }) {
-  if (foreground === 'outline') return '<span class="sample-outline"></span>';
-  if (foreground === 'link') return `<span class="sample-link">${sample}</span>`;
-  return sample;
-}
-
-function pairCard(pair) {
-  const { foreground, background, label } = pair;
+function pairCard({ label, sample, foreground, background }) {
   const values = Object.entries(palette.themes).map(([name, theme]) => {
-    const ink = theme[foreground];
-    const fill = theme[background];
+    const ink = theme[foreground] ?? palette.common[foreground];
+    const fill = theme[background] ?? palette.common[background];
     const ratio = contrast(ink, fill).toLocaleString('ru-RU', { maximumFractionDigits: 2 });
-    return `<small class="pair-${name}">${ink} / ${fill} · ${ratio}:1</small>`;
+    return `<div class="pair-values pair-${name}">
+      <span>${sample ? 'Текст' : 'Линия'} <code>${ink}</code></span>
+      <span>Фон <code>${fill}</code></span>
+      <span>Контраст ${ratio}:1</span>
+    </div>`;
   }).join('\n');
 
   return `<li>
-    <div class="color-swatch" aria-hidden="true" style="--swatch-bg: var(--${background}); --swatch-fg: var(--${foreground})">${sample(pair)}</div>
-    <div class="pair-caption"><strong>${label}</strong>${values}</div>
+    <div class="color-swatch" style="--swatch-bg: var(--${background}); --swatch-fg: var(--${foreground})">
+      <span class="sample-${foreground}">${sample ?? ''}</span>
+    </div>
+    <div class="pair-caption"><h3>${label}</h3>${values}</div>
   </li>`;
 }
 
-const themes = `.color-guide {\n${properties(palette.themes.light)}\n}
+const themes = `.color-guide {\n${properties(palette.common)}\n${properties(palette.themes.light)}\n}
 .color-guide:has([value="dark"]:checked) {\n${properties(palette.themes.dark)}\n}`;
-const page = html.replace('<!-- surface pairs -->', palette.surfacePairs.map(pairCard).join('\n'))
-  .replace('<!-- state pairs -->', palette.statePairs.map(pairCard).join('\n'));
+let page = html;
+for (const [name, pairs] of Object.entries(palette.groups)) {
+  page = page.replace(`<!-- ${name} -->`, pairs.map(pairCard).join('\n'));
+}
 const code = `<style>\n${themes}\n${css}</style>\n${page}`;
 
 export default {

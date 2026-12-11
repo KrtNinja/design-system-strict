@@ -1,28 +1,41 @@
 {
   "themes": {
     "light": {
-      "page": "#F2F3F6", "surface": "#FFFFFF", "text": "#262626", "secondary": "#616E7C",
-      "action": "#10BF6A", "on-action": "#131618", "link": "#005EA8", "outline": "#737373",
-      "divider": "#EBEBEB", "success": "#E6F7EE", "warning": "#FFF5EB", "error": "#FDECEA", "info": "#E6F4FF"
+      "page": "#F2F3F6", "surface": "#FFFFFF", "text": "#262626",
+      "secondary": "#4D4D4D", "caption": "#737373", "link": "#1E405A",
+      "outline": "#737373", "focus": "#737373", "divider": "#EBEBEB"
     },
     "dark": {
-      "page": "#131618", "surface": "#262C31", "text": "#F2F2F2", "secondary": "#A0A8B0",
-      "action": "#10BF6A", "on-action": "#131618", "link": "#66BDFF", "outline": "#808B95",
-      "divider": "#3A424A", "success": "#12301F", "warning": "#4F3510", "error": "#3A1714", "info": "#173B52"
+      "page": "#131618", "surface": "#262C31", "text": "#F2F2F2",
+      "secondary": "#BFC5CA", "caption": "#A0A8B0", "link": "#1A9CFF",
+      "outline": "#BFC5CA", "focus": "#10BF6A", "divider": "#3A424A"
     }
   },
-  "surfacePairs": [
-    { "label": "Фон страницы", "sample": "Аа", "foreground": "text", "background": "page" },
-    { "label": "Поверхность", "sample": "Аа", "foreground": "text", "background": "surface" },
-    { "label": "Пояснение", "sample": "Аа", "foreground": "secondary", "background": "surface" },
-    { "label": "Основное действие", "sample": "Действие", "foreground": "on-action", "background": "action" },
-    { "label": "Ссылка", "sample": "Перейти", "foreground": "link", "background": "surface" },
-    { "label": "Значимый контур", "sample": "", "foreground": "outline", "background": "surface" }
-  ],
-  "statePairs": [
-    { "label": "Успех", "sample": "Выдано", "foreground": "text", "background": "success" },
-    { "label": "Предупреждение", "sample": "Срок завтра", "foreground": "text", "background": "warning" },
-    { "label": "Ошибка", "sample": "Сбой выдачи", "foreground": "text", "background": "error" },
-    { "label": "Информация", "sample": "В очереди", "foreground": "text", "background": "info" }
-  ]
+  "common": {
+    "action": "#10BF6A", "on-action": "#131618", "on-status": "#131618",
+    "success": "#10BF6A", "warning": "#FF9A32", "error": "#FF5743", "info": "#0091FF"
+  },
+  "groups": {
+    "accents": [
+      { "label": "Основное действие", "sample": "Сохранить", "foreground": "on-action", "background": "action" },
+      { "label": "Ссылка", "sample": "Условия выдачи", "foreground": "link", "background": "surface" }
+    ],
+    "surfaces": [
+      { "label": "Фон страницы", "sample": "Расписание", "foreground": "text", "background": "page" },
+      { "label": "Фон панели", "sample": "Ближайшие занятия", "foreground": "text", "background": "surface" },
+      { "label": "Пояснение на странице", "sample": "Время местное", "foreground": "secondary", "background": "page" },
+      { "label": "Подпись на панели", "sample": "Начало в 10:00", "foreground": "caption", "background": "surface" }
+    ],
+    "outlines": [
+      { "label": "Граница поля", "foreground": "outline", "background": "surface" },
+      { "label": "Контур фокуса", "foreground": "focus", "background": "surface" },
+      { "label": "Разделитель строк", "foreground": "divider", "background": "surface" }
+    ],
+    "states": [
+      { "label": "Успех", "sample": "Сохранено", "foreground": "on-status", "background": "success" },
+      { "label": "Предупреждение", "sample": "Срок завтра", "foreground": "on-status", "background": "warning" },
+      { "label": "Ошибка", "sample": "Сбой отправки", "foreground": "on-status", "background": "error" },
+      { "label": "Информация", "sample": "В очереди", "foreground": "on-status", "background": "info" }
+    ]
+  }
 }
