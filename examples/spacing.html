@@ -1,0 +1,52 @@
+<article class="spacing-guide" lang="ru">
+  <header>
+    <h1>Отступы</h1>
+    <p>Располагайте элементы одной группы ближе друг к другу и оставляйте больше места между группами.</p>
+  </header>
+
+  <section aria-labelledby="spacing-parts">
+    <h2 id="spacing-parts">Где измерять расстояние</h2>
+    <fieldset class="spacing-inspector">
+      <legend>Выберите расстояние на схеме</legend>
+      <div class="spacing-options">
+        <label><input type="radio" name="spacing-part" value="padding" checked>Внутренний отступ</label>
+        <label><input type="radio" name="spacing-part" value="gap">Промежуток</label>
+        <label><input type="radio" name="spacing-part" value="margin">Внешнее поле</label>
+      </div>
+      <div class="spacing-stage">
+        <div class="spacing-boundary">
+          <span class="spacing-bracket margin-bracket" aria-hidden="true">6U</span>
+          <div class="spacing-card">
+            <span class="spacing-bracket padding-bracket" aria-hidden="true">4U</span>
+            <div class="spacing-program">
+              <h3>Субботние мастерские<span class="spacing-bracket gap-bracket" aria-hidden="true">2U</span></h3>
+              <p><time>11:00</time> Бумага и переплёт</p>
+              <p><time>14:00</time> Печать на ткани</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="spacing-readout">
+        <p data-part="padding"><strong>4U</strong><span>От рамки карточки до содержимого. Задайте <code>padding</code> у карточки.</span></p>
+        <p data-part="gap"><strong>2U</strong><span>Между соседними строками. Задайте <code>gap</code> у общего контейнера.</span></p>
+        <p data-part="margin"><strong>6U</strong><span>От края области до рамки карточки. Здесь поле задаёт <code>margin-inline</code> карточки.</span></p>
+      </div>
+    </fieldset>
+  </section>
+
+  <section aria-labelledby="spacing-scale">
+    <h2 id="spacing-scale">Шкала</h2>
+    <p>Начните с основной шкалы. Значения указаны для U = 4 px при корневом кегле 16 px и масштабе 100 %. При других настройках умножайте шаг на текущее значение U.</p>
+    <table class="spacing-table">
+      <caption>Основная шкала</caption>
+      <thead><tr><th scope="col">Шаг</th><th scope="col">Размер</th><th scope="col">Пример применения</th></tr></thead>
+      <tbody><!-- layout --></tbody>
+    </table>
+    <table class="spacing-table">
+      <caption>Точная настройка внутри компонента</caption>
+      <thead><tr><th scope="col">Шаг</th><th scope="col">Размер</th><th scope="col">Пример применения</th></tr></thead>
+      <tbody><!-- detail --></tbody>
+    </table>
+    <p class="spacing-formula">Если отступ получается из заданной высоты, вычислите его. Например, блок высотой 32 px со строкой 20 px и двумя границами по 1 px оставляет по 5 px сверху и снизу.</p>
+  </section>
+</article>
