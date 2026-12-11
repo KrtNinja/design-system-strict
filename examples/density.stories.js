@@ -14,6 +14,6 @@ export default {
 };
 
 export const Screen = {
-  name: 'Предложение · сводка и журнал',
+  name: 'Отдельная область',
   render: () => code,
 };
