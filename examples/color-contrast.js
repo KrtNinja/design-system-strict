@@ -1,0 +1,21 @@
+export function isOpaqueHex(hex) {
+  return typeof hex === 'string' && /^#[0-9a-f]{6}$/i.test(hex);
+}
+
+function luminance(hex) {
+  if (!isOpaqueHex(hex)) {
+    throw new TypeError(`Для расчёта контраста нужен цвет в формате #RRGGBB. Получено ${hex}.`);
+  }
+
+  const channels = [1, 3, 5].map(start => {
+    const value = Number.parseInt(hex.slice(start, start + 2), 16) / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+}
+
+export function contrast(foreground, background) {
+  const a = luminance(foreground);
+  const b = luminance(background);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
