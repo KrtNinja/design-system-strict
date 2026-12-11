@@ -1,6 +1,6 @@
 import css from './spacing.css?raw';
 import html from './spacing.html?raw';
-import scale from './spacing-scale.json';
+import scale from '../docs/spacing-scale.json';
 
 function rows(steps) {
   return steps.map(({ units, use }) => `
@@ -26,6 +26,6 @@ export default {
 };
 
 export const Overview = {
-  name: 'Шкала и применение · предложение',
+  name: 'Шкала и применение',
   render: () => code,
 };
