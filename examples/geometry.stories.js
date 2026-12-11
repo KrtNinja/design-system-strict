@@ -2,22 +2,23 @@ import scale from '../docs/geometry-scale.json';
 import css from './geometry.css?raw';
 import html from './geometry.html?raw';
 
-const radii = scale.map(({ role, units }) =>
-  `  --radius-${role}: calc(${units} * var(--radius-unit));`).join('\n');
+const steps = scale.map(({ name, units, use }) => {
+  const full = units === null;
+  const radius = full ? '9999px' : `calc(${units} * var(--radius-unit))`;
+  const size = full ? '½ меньшей стороны' : `${units}U · ${units * 4} px`;
+  return `<li>
+    <div class="sample-stage" aria-hidden="true"><span style="border-radius: ${radius}"></span></div>
+    <h3>${name}</h3>
+    <p class="sample-size">${size}</p>
+    <p>${use}</p>
+  </li>`;
+}).join('\n');
 
-const rows = scale.map(({ role, units, use }) => `
-  <tr>
-    <td><span class="radius-swatch" data-role="${role}" style="--swatch-radius: var(--radius-${role})" aria-hidden="true"></span></td>
-    <th scope="row">${units}U <small>· ${units * 4} px</small></th>
-    <td>${use}</td>
-  </tr>`).join('');
-
-const styles = `.geometry-guide {\n${radii}\n}\n${css}`;
-const page = html.replace('<!-- radius rows -->', rows);
-const code = `<style>\n${styles}</style>\n${page}`;
+const page = html.replace('<!-- steps -->', steps);
+const code = `<style>\n${css}</style>\n${page}`;
 
 export default {
-  title: 'Основы/Геометрия и скругления',
+  title: 'Основы/Скругления',
   parameters: {
     controls: { disable: true },
     actions: { disable: true },
@@ -27,6 +28,6 @@ export default {
 };
 
 export const Geometry = {
-  name: 'Радиусы и рамки',
+  name: 'Шкала радиусов',
   render: () => code,
 };
