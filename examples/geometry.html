@@ -1,0 +1,26 @@
+<article class="geometry-guide" lang="ru">
+  <header>
+    <p class="proposal">Предложение для Strict</p>
+    <h1>Скругления</h1>
+    <p>Для самостоятельной области начните со среднего скругления. У мелких деталей используйте меньшее, а для круга или полукруглых концов — полное.</p>
+  </header>
+
+  <section aria-labelledby="radius-title">
+    <h2 id="radius-title">Шкала радиусов</h2>
+    <fieldset>
+      <legend>Форма образцов</legend>
+      <label><input type="radio" name="sample-shape" value="rectangle" checked>Прямоугольник</label>
+      <label><input type="radio" name="sample-shape" value="square">Квадрат</label>
+    </fieldset>
+    <ul class="radius-scale"><!-- steps --></ul>
+    <p>Значения в пикселях приведены при U = 4 px и масштабе скруглений 100 %. Числовой радиус = шаг шкалы × U × коэффициент скруглений. Для полного скругления радиус равен половине меньшей стороны.</p>
+  </section>
+
+  <section aria-labelledby="joint-title">
+    <h2 id="joint-title">Углы на стыке</h2>
+    <figure>
+      <div class="joined-parts" aria-hidden="true"><i></i><i></i></div>
+      <figcaption>Если части образуют единое целое, скруглите углы по внешнему контуру группы. На общей границе оставьте прямые углы. Здесь снаружи 2U, на стыке 0.</figcaption>
+    </figure>
+  </section>
+</article>
