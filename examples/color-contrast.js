@@ -1,5 +1,9 @@
+export function isOpaqueHex(hex) {
+  return typeof hex === 'string' && /^#[0-9a-f]{6}$/i.test(hex);
+}
+
 function luminance(hex) {
-  if (typeof hex !== 'string' || !/^#[0-9a-f]{6}$/i.test(hex)) {
+  if (!isOpaqueHex(hex)) {
     throw new TypeError(`Для расчёта контраста нужен цвет в формате #RRGGBB. Получено ${hex}.`);
   }
 

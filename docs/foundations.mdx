@@ -4,4 +4,5 @@ import foundations from './design-system-foundations.md?raw';
 
 <Meta title="Основы/Документация" />
 
-<Markdown options={markdownOptions}>{foundations.split('<!-- internal -->')[0]}</Markdown>
+<Markdown options={markdownOptions}>{foundations.split('<!-- internal -->')[0]
+  .replace('](color-pairs.json)', '](./?path=/story/основы-цвет--schemes)')}</Markdown>

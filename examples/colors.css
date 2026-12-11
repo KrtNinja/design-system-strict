@@ -6,10 +6,8 @@
   font: 400 1rem/1.5 "SB Sans Text", system-ui, sans-serif;
   color: var(--text);
   background: var(--surface);
-  color-scheme: light;
   overflow-wrap: anywhere;
 
-  &:has([value="dark"]:checked) { color-scheme: dark; }
   & :is(h1, h2, h3, p, ul) { margin: 0; }
   & :is(h1, h2, h3, strong, legend) { font-weight: 600; }
   & h1 { font-size: 1.25rem; line-height: 1.4; }
@@ -28,7 +26,6 @@
   & figure { margin: 0; }
   & figcaption { margin-block-end: .375rem; font-size: .875rem; font-weight: 600; }
   & .scheme-screen { padding: 1rem; border-radius: .5rem; color: var(--text); background: var(--page); }
-  & .scheme-screen[data-scheme="dark"] { color-scheme: dark; }
   & .scheme-date { margin: 0; font-size: .875rem; color: var(--secondary); }
   & .scheme-panel { margin-block-start: .75rem; padding: 1rem; border-radius: .5rem; background: var(--surface); }
   & .scheme-caption { font-size: .875rem; color: var(--caption); }
@@ -77,6 +74,6 @@
   & .pair-caption { padding: .5rem .75rem .75rem; border-block-start: 1px solid var(--divider); }
   & .pair-values { display: grid; margin-block-start: .25rem; color: var(--secondary); font-size: .75rem; line-height: 1rem; }
   & code { font: inherit; font-family: ui-monospace, monospace; }
-  & .pair-dark, &:has([value="dark"]:checked) .pair-light { display: none; }
-  &:has([value="dark"]:checked) .pair-dark { display: grid; }
+  &:has([value="light"]:checked) .pair-dark,
+  &:has([value="dark"]:checked) .pair-light { display: none; }
 }

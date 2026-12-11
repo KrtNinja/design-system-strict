@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "storybook": "storybook dev -p 6006",
+    "prebuild-storybook": "node --test",
     "build-storybook": "storybook build"
   },
   "devDependencies": {
