@@ -1,0 +1,28 @@
+{
+  "themes": {
+    "light": {
+      "page": "#F2F3F6", "surface": "#FFFFFF", "text": "#262626", "secondary": "#616E7C",
+      "action": "#10BF6A", "on-action": "#131618", "link": "#005EA8", "outline": "#737373",
+      "divider": "#EBEBEB", "success": "#E6F7EE", "warning": "#FFF5EB", "error": "#FDECEA", "info": "#E6F4FF"
+    },
+    "dark": {
+      "page": "#131618", "surface": "#262C31", "text": "#F2F2F2", "secondary": "#A0A8B0",
+      "action": "#10BF6A", "on-action": "#131618", "link": "#66BDFF", "outline": "#808B95",
+      "divider": "#3A424A", "success": "#12301F", "warning": "#4F3510", "error": "#3A1714", "info": "#173B52"
+    }
+  },
+  "surfacePairs": [
+    { "label": "Фон страницы", "sample": "Аа", "foreground": "text", "background": "page" },
+    { "label": "Поверхность", "sample": "Аа", "foreground": "text", "background": "surface" },
+    { "label": "Пояснение", "sample": "Аа", "foreground": "secondary", "background": "surface" },
+    { "label": "Основное действие", "sample": "Действие", "foreground": "on-action", "background": "action" },
+    { "label": "Ссылка", "sample": "Перейти", "foreground": "link", "background": "surface" },
+    { "label": "Значимый контур", "sample": "", "foreground": "outline", "background": "surface" }
+  ],
+  "statePairs": [
+    { "label": "Успех", "sample": "Выдано", "foreground": "text", "background": "success" },
+    { "label": "Предупреждение", "sample": "Срок завтра", "foreground": "text", "background": "warning" },
+    { "label": "Ошибка", "sample": "Сбой выдачи", "foreground": "text", "background": "error" },
+    { "label": "Информация", "sample": "В очереди", "foreground": "text", "background": "info" }
+  ]
+}

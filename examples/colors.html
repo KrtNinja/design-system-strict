@@ -1,0 +1,55 @@
+<article class="color-guide" lang="ru">
+  <header>
+    <h1>Цвет</h1>
+    <p>Выбирайте цвет текста, знака или контура вместе с фоном. Назначения цветов общие для всех продуктов Strict. Оттенки задаёт тема продукта.</p>
+  </header>
+
+  <fieldset class="scheme-picker">
+    <legend>Предложение для EnterpriseProduct</legend>
+    <label><input type="radio" name="color-scheme" value="light" checked> Светлая тема</label>
+    <label><input type="radio" name="color-scheme" value="dark"> Тёмная тема</label>
+  </fieldset>
+
+  <section class="color-stage" aria-label="Пример применения цветов">
+    <h2>Выдача книг</h2>
+    <details class="color-panel" open>
+      <summary class="color-overview">
+        <span><span class="color-secondary">Заказы на сегодня</span><strong class="color-total">12</strong></span>
+        <span class="color-action">Последние заказы</span>
+      </summary>
+      <ul class="color-orders" aria-label="Последние заказы">
+        <li><span>Атлас звёздного неба</span><span class="color-state" style="--state: var(--success)">Выдано</span></li>
+        <li><span>Деревья города</span><span class="color-state" style="--state: var(--warning)">Срок завтра</span></li>
+        <li><span>История фотографии</span><span class="color-state" style="--state: var(--error)">Сбой выдачи</span></li>
+      </ul>
+    </details>
+  </section>
+
+  <section>
+    <h2>Как выбрать пару</h2>
+    <p>Для заголовка и значений берите основной текст, для пояснения — второстепенный. Акцентная заливка выделяет главное действие. Ссылку в тексте подчеркните.</p>
+    <p class="color-key">Под образцом указаны цвет надписи или контура, цвет фона и их контраст.</p>
+    <ul class="color-pairs"><!-- surface pairs --></ul>
+    <p>Для контура фокуса или границы, по которой узнают поле, нужен контраст с соседним фоном хотя бы 3:1. Декоративный разделитель между подписанными строками можно сделать бледнее.</p>
+    <details class="action-alternative">
+      <summary>Сравнить два варианта основного действия</summary>
+      <div class="action-options">
+        <p><span class="action-sample">Действие</span><br>Исходный зелёный<br><code>#10BF6A</code> · 7,51:1</p>
+        <p><span class="alternative-sample">Действие</span><br>Белая надпись<br><code>#006F40</code> · 6,27:1</p>
+      </div>
+      <p>На исходной зелёной заливке белая надпись даёт 2,42:1. Чтобы сохранить белую надпись, затемните фон.</p>
+    </details>
+  </section>
+
+  <section>
+    <h2>Как обозначить состояние</h2>
+    <p>Назовите результат словами. Цвет фона помогает найти нужную запись в списке. Ту же пару используйте для сообщения с подробностями.</p>
+    <ul class="color-pairs color-states"><!-- state pairs --></ul>
+  </section>
+
+  <section>
+    <h2>Как проверить контраст</h2>
+    <p>Для обычного текста требуется не менее 4,5:1. Для крупного текста и значимых графических деталей — не менее 3:1. Крупным считается текст от 24 CSS-пикселей или от 14 pt (около 18,7 CSS-пикселя) при жирном начертании. Для подписей Strict размером 12–16 CSS-пикселей используйте порог обычного текста.</p>
+    <p>Проверяйте пару в каждой теме на фактическом фоне, в том числе при наведении и фокусе. Выбранную строку дополнительно отмечайте галочкой или подписью. Если у заливки есть прозрачность, учитывайте цвет под ней.</p>
+  </section>
+</article>
