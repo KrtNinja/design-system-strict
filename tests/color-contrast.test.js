@@ -4,7 +4,14 @@ import palette from '../docs/color-pairs.json' with { type: 'json' };
 import { contrast } from '../examples/color-contrast.js';
 
 test('Контраст чёрного и белого равен 21:1', () => {
-  assert.equal(contrast('#000000', '#FFFFFF'), 21);
+  assert.equal(contrast('#000000', '#ffffff'), 21);
+});
+
+test('Оба цвета для расчёта контраста должны иметь формат #RRGGBB', () => {
+  for (const invalid of ['#26262600', '#26262680', '#FFF', '#12345Z', '262626']) {
+    assert.throws(() => contrast(invalid, '#FFFFFF'), /#RRGGBB/);
+    assert.throws(() => contrast('#FFFFFF', invalid), /#RRGGBB/);
+  }
 });
 
 for (const [name, theme] of Object.entries(palette.themes)) {
