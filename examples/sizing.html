@@ -1,0 +1,34 @@
+<article class="sizing-guide" lang="ru">
+  <header>
+    <p class="proposal">Предложение для Strict</p>
+    <h1>Размеры и границы</h1>
+    <p>Измеряйте блок по внешнему краю рамки. В его ширину и высоту входят содержимое, внутренние отступы и сама рамка. Расстояние до соседей измеряйте отдельно.</p>
+  </header>
+
+  <section aria-labelledby="border-title">
+    <h2 id="border-title">Где провести границу</h2>
+    <p>Обведите область целиком, если нужно обозначить её контур. Между соседними строками достаточно одной линии на стыке. Для обычной рамки и разделителя предлагаем 1 CSS-пиксель.</p>
+  </section>
+
+  <section aria-labelledby="height-title">
+    <h2 id="height-title">Как задать высоту</h2>
+    <p>У блока с текстом высота зависит от содержимого. Если однострочные блоки нужно выровнять, задайте общую минимальную высоту. При переносе строки оставьте блоку место для роста.</p>
+    <figure>
+      <div class="sizing-tools">
+        <fieldset>
+          <legend>Толщина рамки</legend>
+          <label><input type="radio" name="border-width" value="thin" checked>1 px</label>
+          <label><input type="radio" name="border-width" value="thick">2 px</label>
+        </fieldset>
+        <label><input type="checkbox" name="narrow">Сузить область</label>
+      </div>
+      <div class="sizing-stage">
+        <div class="sizing-sample"><span>Расписание встреч</span></div>
+        <span class="height-mark" aria-hidden="true"></span>
+      </div>
+      <figcaption>Скоба показывает внешнюю высоту блока, голубая заливка — его внутренние отступы.</figcaption>
+    </figure>
+    <p><strong>Пример расчёта при U = 4 px.</strong> Из 32 px вычтите строку 20 px и две границы. При рамке 1 px останется по 5 px сверху и снизу, при 2 px — по 4 px. С двумя строками блок вырастет до 52 px.</p>
+    <p>В CSS включите рамку в размер через <code>box-sizing: border-box</code>. Минимальную высоту задайте через <code>min-block-size</code>.</p>
+  </section>
+</article>
