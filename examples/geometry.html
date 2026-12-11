@@ -1,0 +1,55 @@
+<article class="geometry-guide" lang="ru">
+  <header>
+    <p class="geometry-status">Предложение для Strict</p>
+    <h1>Геометрия и скругления</h1>
+    <p>Выберите радиус по назначению элемента. Высоту считайте по внешнему краю рамки и оставляйте место для переноса текста.</p>
+  </header>
+
+  <section aria-labelledby="geometry-example">
+    <h2 id="geometry-example">Кнопка в карточке</h2>
+    <p>Для обычной кнопки предлагаем радиус 2U и рамку 1 px. Сравните варианты на кнопке «Условия выдачи».</p>
+    <div class="geometry-lab">
+      <div class="geometry-stage">
+        <div class="book-card">
+          <span class="book-label">Атлас</span>
+          <h3>Птицы побережья</h3>
+          <p>Читальный зал · Полка 14</p>
+          <details>
+            <summary>Условия выдачи</summary>
+            <p>Издание можно взять в читальном зале до закрытия библиотеки.</p>
+          </details>
+        </div>
+      </div>
+      <div class="geometry-settings">
+        <fieldset>
+          <legend>Радиус кнопки</legend>
+          <label><input type="radio" name="corner" value="intermediate">1,5U</label>
+          <label><input type="radio" name="corner" value="surface" checked>2U</label>
+          <label><input type="radio" name="corner" value="full">Полный</label>
+        </fieldset>
+        <fieldset>
+          <legend>Толщина рамки</legend>
+          <label><input type="radio" name="stroke" value="1" checked>1 px</label>
+          <label><input type="radio" name="stroke" value="2">2 px</label>
+        </fieldset>
+        <div class="corner-inspection"><span aria-hidden="true"></span>Угол однострочной кнопки ×4</div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="radius-title">
+    <h2 id="radius-title">Как выбрать радиус</h2>
+    <table class="radius-table">
+      <caption>Значения при U = 4 px и масштабе скруглений 100 %</caption>
+      <thead><tr><th scope="col">Угол</th><th scope="col">Радиус</th><th scope="col">Где применять</th></tr></thead>
+      <tbody><!-- radius rows --></tbody>
+    </table>
+    <p>Умножайте шаг шкалы на U и на коэффициент скруглений. У круглого элемента ширина равна высоте, а радиус равен половине диаметра.</p>
+  </section>
+
+  <section aria-labelledby="box-title">
+    <h2 id="box-title">Как задать высоту и рамку</h2>
+    <p>Высота карточки складывается из содержимого, отступов и рамки. Для кнопки задайте минимальную высоту. В примере это 8U. При U = 4 px строка в 20 px и две границы по 1 px оставляют по 5 px сверху и снизу. При границах по 2 px остаётся по 4 px. Если подпись займёт две строки, кнопка вырастет.</p>
+    <p>Включайте рамку в размер элемента через <code>box-sizing: border-box</code>. Толщину рамки задавайте в CSS-пикселях. При переходе с клавиатуры выделяйте кнопку отдельным внешним контуром. Так фокус виден, а размеры кнопки сохраняются.</p>
+  </section>
+</article>
