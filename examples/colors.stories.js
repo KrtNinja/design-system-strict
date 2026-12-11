@@ -8,15 +8,19 @@ function properties(colors) {
   return Object.entries(colors).map(([role, hex]) => `  --${role}: ${hex};`).join('\n');
 }
 
+function formatContrast(ratio) {
+  return ratio.toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + ':1';
+}
+
 function pairCard({ label, sample, foreground, background }) {
   const values = Object.entries(palette.themes).map(([name, theme]) => {
     const ink = theme[foreground] ?? palette.common[foreground];
     const fill = theme[background] ?? palette.common[background];
-    const ratio = contrast(ink, fill).toLocaleString('ru-RU', { maximumFractionDigits: 2 });
+    const ratio = contrast(ink, fill);
     return `<div class="pair-values pair-${name}">
       <span>${sample ? 'Текст' : 'Линия'} <code>${ink}</code></span>
       <span>Фон <code>${fill}</code></span>
-      <span>Контраст ${ratio}:1</span>
+      <span>Контраст ${formatContrast(ratio)}</span>
     </div>`;
   }).join('\n');
 
@@ -26,6 +30,21 @@ function pairCard({ label, sample, foreground, background }) {
     </div>
     <div class="pair-caption"><h3>${label}</h3>${values}</div>
   </li>`;
+}
+
+function actionComparison() {
+  const fill = palette.common.action;
+  const options = [palette.themes.light.surface, palette.common['on-action']];
+  const samples = options.map(ink => {
+    const ratio = contrast(ink, fill);
+    const verdict = ratio >= 4.5 ? 'Подходит для обычного текста' : 'Ниже порога для обычного текста';
+    return `<li>
+      <div class="color-swatch" style="--swatch-bg: ${fill}; --swatch-fg: ${ink}" aria-hidden="true">Сохранить</div>
+      <div class="pair-caption">Текст <code>${ink}</code> · <strong>${formatContrast(ratio)}</strong><br>${verdict}</div>
+    </li>`;
+  });
+  return `<p>Два варианта надписи на заливке <code>${fill}</code></p>
+    <ul class="color-pairs scheme-samples">${samples.join('\n')}</ul>`;
 }
 
 const themes = `.color-guide {\n${properties(palette.common)}\n${properties(palette.themes.light)}\n}
@@ -79,7 +98,7 @@ export default {
   },
 };
 
-const schemePage = schemes.replace('<!-- previews -->', [
+const schemePage = schemes.replace('<!-- action comparison -->', actionComparison()).replace('<!-- previews -->', [
   schemePreview('light', 'Светлая тема'),
   schemePreview('dark', 'Тёмная тема'),
 ].join('\n')).replace('<!-- scheme rows -->', Object.entries(palette.roleNames).map(schemeRow).join('\n'));
