@@ -6,20 +6,16 @@
   color: #1d2735;
   overflow-wrap: anywhere;
 
-  & :is(h1, h2, p, figure, fieldset) { margin: 0; }
+  & :is(h1, h2, p, figure) { margin: 0; }
   & h1 { font-size: 1.25rem; line-height: 1.4; }
   & h2 { font-size: 1rem; }
   & :is(h1, h2) { font-weight: 600; }
-  & .proposal { font-size: 0.875rem; color: #354fa7; }
   & section { margin-block-start: 1.75rem; }
   & p { max-inline-size: 68ch; }
   & :is(h1, h2, p, figure) + p { margin-block-start: 0.5rem; }
   & figure { margin-block: 1rem; max-inline-size: 38rem; }
-  & .sizing-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 0.5rem 2rem; }
-  & fieldset { min-inline-size: 0; padding: 0; border: 0; }
-  & legend, & figcaption { padding: 0; font-size: 0.875rem; color: #455369; }
+  & figcaption { padding: 0; font-size: 0.875rem; color: #455369; }
   & label { display: inline-flex; align-items: center; gap: 0.375rem; min-block-size: 2rem; cursor: pointer; }
-  & label + label { margin-inline-start: 0.75rem; }
   & input { margin: 0; accent-color: #354fa7; }
   & label:has(:focus-visible) { outline: 2px solid #354fa7; outline-offset: 2px; }
   & .sizing-stage {
@@ -53,6 +49,5 @@
     line-height: calc(var(--line) * var(--text-scale, 1));
   }
   & .sizing-sample span { display: block; background: #f9fbfe; }
-  &:has([value="thick"]:checked) .sizing-sample { --edge: 2px; }
   &:has([name="narrow"]:checked) .sizing-sample { inline-size: min(100%, 7.5rem); }
 }
